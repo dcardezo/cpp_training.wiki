@@ -1,70 +1,71 @@
-En C++ moderno, el uso de #define para definir constantes y macros ha sido reemplazado por alternativas más seguras y eficientes. Aquí están las razones principales para evitar #define y qué usar en su lugar:
+# The #define instruction is becoming obsolet in c++
 
-Problemas de #define
-No tiene tipo ni alcance definido
+In modern C++, the use of #define for defining constants and macros has been replaced by safer and more efficient alternatives. Below are the main reasons to avoid #define and what to use instead:
 
-#define PI 3.14159 no tiene un tipo asociado, lo que puede causar errores en cálculos o conversiones.
+## Problems with #define
 
-Además, #define no respeta el ámbito de variables, afectando todo el código.
+1. **No defined type or scope** #define PI 3.14159. This does not have an associated type, which can lead to errors in calculations or conversions. Additionally, #define does not respect variable scope, affecting the entire code.
 
-No es depurado por el compilador
+2. **Not checked by the compiler.** Macros defined with #define are replaced before compilation, meaning they do not appear in error messages if there's an issue.
 
-Las macros de #define se reemplazan antes de la compilación, lo que significa que no aparecen en mensajes de error si hay un problema.
+Example:
 
-Por ejemplo:
-
-cpp
 #define SQUARE(x) x * x
-int resultado = SQUARE(5 + 2); // Se expande como: 5 + 2 * 5 + 2 (incorrecto)
-Dificulta el mantenimiento del código
 
-Si tienes muchas macros, el código se vuelve más difícil de leer y actualizar.
+int result= SQUARE(5 + 2); // Expands as: 5 + 2 * 5 + 2 (incorrect)
 
-No puedes usar características de C++, como sobrecarga de funciones o encapsulación.
+This incorrect expansion can lead to unexpected results.
 
-Alternativas modernas a #define
-1. Usar const para definir valores constantes
-En lugar de:
+3. **Makes code maintenance more difficult**. If you have many macros, the code becomes harder to read and update.
 
-cpp
+4. **You cannot use C++ features**, like function overloading or encapsulation.
+
+## Modern Alternatives to #define
+
+1. ** Use const to define constant values.**
+Instead of:
+
+Example:
+
 #define PI 3.14159
-Usa:
 
-cpp
+Use:
 const double PI = 3.14159;
-✔ Ventajas:
 
-Tiene tipo seguro y respeta el ámbito de la variable.
+✔ Advantages: 
 
-2. Usar constexpr para valores en tiempo de compilación
-Si la constante será usada en expresiones en tiempo de compilación:
+* Has a safe type and respects variable scope.
 
-cpp
+2. **Use constexpr for compile-time values.** If the constant will be used in compile-time expressions:
+
+Example:
+
 constexpr double PI = 3.14159;
-✔ Ventajas:
 
-Se optimiza durante la compilación y es más eficiente que #define.
+✔ Advantages: 
 
-3. Usar inline en funciones en lugar de macros
-Si usabas macros para definiciones como:
+* Optimized during compilation and more efficient than #define.
 
-cpp
+3. **Use inline functions instead of macros.** If you used macros for definitions like:
+
+Example:
+
 #define SQUARE(x) ((x) * (x))
-En C++ moderno, usa una función inline:
 
-cpp
+In modern C++, replace it with an inline function:
+
 inline int square(int x) {
     return x * x;
 }
-✔ Ventajas:
 
-Evita errores de expansión de macros.
+✔ Advantages:
 
-Puede ser depurado y validado por el compilador.
+* Avoids macro expansion errors.
 
-Permite sobrecarga de funciones.
+* Can be debugged and validated by the compiler.
 
-Conclusión
-⚠️ Evita #define en C++ moderno, porque no tiene tipo, no es depurado por el compilador y dificulta el mantenimiento del código. ✅ Usa const, constexpr e inline para escribir código más seguro, eficiente y fácil de mantener.
+* Allows function overloading.
 
-Si tienes dudas sobre algún caso específico en tu código, dime y lo revisamos. 🚀
+## Conclusion
+
+⚠️ Avoid #define in modern C++, because it lacks type safety, is not checked by the compiler, and makes code maintenance harder. ✅ Use const, constexpr, and inline functions to write safer, more efficient, and maintainable code.
